@@ -463,6 +463,7 @@
 
     /* ───────── 6. ご予約 ───────── */
     .info {
+      padding-bottom: 104px; /* 下端の注意書き（.fine）と重ならないように */
       background:
         radial-gradient(80% 45% at 50% 100%, rgba(201, 170, 107, 0.16), transparent 70%),
         linear-gradient(180deg, #0e0b09 0%, #15110e 100%);
@@ -532,9 +533,52 @@
       text-indent: 0.5em;
     }
 
+    /* 招待状・メニューへの入口 */
+    .links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+      max-width: 320px;
+      margin-top: 48px;
+    }
+
+    .links a {
+      display: grid;
+      gap: 5px;
+      padding: 14px 8px 12px;
+      border: 1px solid rgba(201, 170, 107, 0.5);
+      color: var(--ivory);
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .links a:hover,
+    .links a:focus-visible,
+    .links a:active {
+      background-color: rgba(201, 170, 107, 0.1);
+      border-color: var(--gold);
+    }
+
+    .links .en {
+      font-family: var(--font-en);
+      font-style: italic;
+      font-size: 18px;
+      line-height: 1.1;
+      color: var(--gold);
+    }
+
+    .links .ja {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-indent: 0.2em;
+      color: var(--ivory-2);
+    }
+
     .info .emblem {
       --size: 64px;
-      margin-top: 56px;
+      margin-top: 44px;
     }
 
     .info .bonap {
@@ -722,8 +766,13 @@
         <span class="ja">満席御礼</span>
       </div>
 
-      <svg class="emblem reveal" style="--d:.9s" aria-hidden="true"><use href="#emblem"/></svg>
-      <p class="bonap en it gold-text shimmer reveal" style="--d:1s">Bon appétit.</p>
+      <nav class="links reveal" style="--d:.85s" aria-label="招待状とメニュー">
+        <a href="invitation.html"><span class="en">L'Invitation</span><span class="ja">招待状・チケット</span></a>
+        <a href="menu.html"><span class="en">Le Menu</span><span class="ja">メニューカード</span></a>
+      </nav>
+
+      <svg class="emblem reveal" style="--d:1s" aria-hidden="true"><use href="#emblem"/></svg>
+      <p class="bonap en it gold-text shimmer reveal" style="--d:1.1s">Bon appétit.</p>
 
       <p class="fine">
         ※ 本広告は、ふたりのためだけに制作されました。<br>
