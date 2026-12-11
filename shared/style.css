@@ -1,0 +1,142 @@
+/* ボナペティ 共通スタイル（ブランド "Chez Nous"）
+   色・フォント・装飾はここで管理し、各年の HTML から読み込む。
+   方針：黒（ノワール）× アイボリー × 金箔。余白を広く、文字は細く、字間は広く。 */
+
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Shippori+Mincho:wght@400;500;600&display=swap");
+
+:root {
+  /* ── 色 ── */
+  --noir: #0e0c0b;          /* 基本の黒 */
+  --noir-2: #171310;
+  --noir-3: #221b17;
+  --ivory: #f3ebdb;         /* 紙・暗背景上の本文 */
+  --ivory-2: #e8dcc4;
+  --ink: #2a211b;           /* 紙の上の本文 */
+  --ink-soft: #5e5044;
+  --mist: #a99b87;          /* 暗背景上の補足 */
+  --gold: #c9aa6b;
+  --gold-deep: #8c6a30;
+  --gold-light: #f0deab;
+  --bordeaux: #5a1220;
+
+  /* 金箔（暗い背景用 / 明るい紙用） */
+  --gold-foil: linear-gradient(115deg, #8c6a30 0%, #d9bd7d 18%, #f6e8bb 32%, #b8924f 48%, #e9d49a 64%, #9a773a 82%, #d4b673 100%);
+  --gold-foil-deep: linear-gradient(115deg, #6f5020 0%, #a8843f 22%, #d2b26c 36%, #86642b 55%, #b8944f 75%, #7a5a24 100%);
+
+  /* ── フォント ── */
+  --font-ja: "Shippori Mincho", "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", serif;
+  --font-en: "Cormorant Garamond", "EB Garamond", Garamond, "Times New Roman", serif;
+
+  /* 紙・フィルムの粒子 */
+  --noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.45  0 0 0 0 0.4  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-ja);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "palt" 1;
+}
+
+h1, h2, h3, p, dl, dd, ol, ul {
+  margin: 0;
+}
+
+/* ── 文字 ── */
+.en {
+  font-family: var(--font-en);
+  font-feature-settings: normal;
+}
+
+.it {
+  font-style: italic;
+}
+
+.eyebrow {
+  font-family: var(--font-en);
+  font-weight: 500;
+  font-size: 0.72rem;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em; /* 字間ぶん中央をそろえる */
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.gold-text {
+  background: var(--gold-foil);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-inline: 0.08em; /* イタリックの払いが切れないように */
+}
+
+.gold-text.on-paper {
+  background-image: var(--gold-foil-deep);
+}
+
+.shimmer {
+  animation: shimmer 7s ease-in-out infinite alternate;
+}
+
+@keyframes shimmer {
+  from { background-position: 0% 50%; }
+  to   { background-position: 100% 50%; }
+}
+
+/* ── 飾り罫：――◇―― ── */
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(240px, 70%);
+  margin-inline: auto;
+  color: var(--gold);
+}
+
+.ornament::before,
+.ornament::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor);
+}
+
+.ornament::after {
+  background: linear-gradient(270deg, transparent, currentColor);
+}
+
+.ornament i {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+
+/* ── 紋章（各 HTML 内の <symbol id="emblem"> を <use> で呼ぶ） ── */
+.emblem {
+  display: block;
+  width: var(--size, 96px);
+  height: var(--size, 96px);
+  margin-inline: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer {
+    animation: none;
+  }
+}
