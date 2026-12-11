@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 検索エンジンに載せない・キャッシュさせない -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="referrer" content="no-referrer">
+  <title>ボナペティ 2025 メニュー</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <style>
+    /* 卓上メニュー（A5 縦）。画面では中央に一枚、印刷では A5 一枚に収まる */
+    body {
+      min-height: 100vh;
+      padding: 56px 16px 80px;
+      background:
+        radial-gradient(120% 70% at 50% 0%, #2b2019 0%, transparent 65%),
+        var(--noir);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: var(--noise);
+      pointer-events: none;
+    }
+
+    .stage {
+      position: relative;
+      width: min(540px, 100%);
+      margin: 0 auto;
+      container-type: inline-size;
+    }
+
+    .card {
+      position: relative;
+      aspect-ratio: 148 / 210;
+      background: var(--noise), linear-gradient(165deg, #f8f1e3 0%, #efe4cd 100%);
+      color: var(--ink);
+      text-align: center;
+      box-shadow:
+        0 40px 70px -28px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(255, 255, 255, 0.04);
+    }
+
+    /* 二重の金罫と四隅の菱形（招待状と同じ） */
+    .card::before,
+    .card::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+    }
+
+    .card::before {
+      inset: 2.2cqi;
+      border: 1px solid var(--gold);
+    }
+
+    .card::after {
+      inset: 3.1cqi;
+      border: 0.5px solid rgba(140, 106, 48, 0.45);
+    }
+
+    .corner {
+      position: absolute;
+      width: 1.3cqi;
+      height: 1.3cqi;
+      background: var(--gold);
+      transform: rotate(45deg);
+    }
+    .corner.tl { top: 1.6cqi; left: 1.6cqi; }
+    .corner.tr { top: 1.6cqi; right: 1.6cqi; }
+    .corner.bl { bottom: 1.6cqi; left: 1.6cqi; }
+    .corner.br { bottom: 1.6cqi; right: 1.6cqi; }
+
+    .inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 7cqi 9cqi 6cqi;
+    }
+
+    /* ── 頭 ── */
+    .head {
+      display: grid;
+      justify-items: center;
+    }
+
+    .head .emblem {
+      --size: 9.5cqi;
+      --emblem-paint: url(#gold-deep);
+      margin-bottom: 1.8cqi;
+    }
+
+    .head .eyebrow {
+      font-size: 1.7cqi;
+      color: var(--gold-deep);
+    }
+
+    .head h1 {
+      margin-top: 1cqi;
+      font-weight: 400;
+      font-size: 5.8cqi;
+      line-height: 1.1;
+    }
+
+    .head .theme {
+      margin-top: 1.3cqi;
+      font-size: 2.5cqi;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-indent: 0.3em;
+    }
+
+    .head .when {
+      margin-top: 0.6cqi;
+      font-family: var(--font-en);
+      font-size: 2.1cqi;
+      letter-spacing: 0.2em;
+      text-indent: 0.2em;
+      color: var(--ink-soft);
+    }
+
+    .card .ornament {
+      width: 30cqi;
+      gap: 1.8cqi;
+      margin-block: 3cqi;
+      color: var(--gold-deep);
+    }
+
+    .card .ornament i {
+      width: 1cqi;
+      height: 1cqi;
+    }
+
+    /* ── コース ── */
+    .courses {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 1.25cqi; /* 2025 は品数の行が少ないので広めに */
+    }
+
+    .courses li {
+      display: grid;
+    }
+
+    .courses .fr {
+      font-family: var(--font-en);
+      font-style: italic;
+      font-size: 1.85cqi;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+      color: var(--gold-deep);
+    }
+
+    .courses .ja {
+      font-size: 2.5cqi;
+      letter-spacing: 0.1em;
+      line-height: 1.4;
+    }
+
+    .courses .note {
+      font-size: 1.8cqi;
+      letter-spacing: 0.1em;
+      line-height: 1.45;
+      color: var(--ink-soft);
+    }
+
+
+    /* ── 足 ── */
+    .foot {
+      display: grid;
+      justify-items: center;
+      gap: 2.6cqi;
+    }
+
+    .accomp {
+      display: grid;
+      gap: 0.4cqi;
+    }
+
+    .accomp div {
+      display: flex;
+      justify-content: center;
+      align-items: baseline;
+      gap: 2.2cqi;
+    }
+
+    .accomp dt {
+      font-family: var(--font-en);
+      font-size: 1.7cqi;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+    }
+
+    .accomp dd {
+      font-size: 2.3cqi;
+      letter-spacing: 0.08em;
+    }
+
+    .sign {
+      display: grid;
+      justify-items: center;
+    }
+
+    .sign .en {
+      font-size: 3.6cqi;
+      line-height: 1.2;
+    }
+
+    .sign small {
+      margin-top: 0.4cqi;
+      font-size: 1.65cqi;
+      letter-spacing: 0.12em;
+      color: var(--ink-soft);
+    }
+
+    /* 印刷：A5 一枚 */
+    @page {
+      size: A5 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      body { padding: 0; min-height: 0; background: #fff; }
+      body::before { display: none; }
+      .stage { width: 148mm; }
+      .card { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 紋章・金色グラデーションの定義（ページ内の <use href="#emblem"> から参照） -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#8c6a30"/>
+        <stop offset=".25" stop-color="#e3c98b"/>
+        <stop offset=".45" stop-color="#f6e8bb"/>
+        <stop offset=".62" stop-color="#b8924f"/>
+        <stop offset=".8" stop-color="#e9d49a"/>
+        <stop offset="1" stop-color="#9a773a"/>
+      </linearGradient>
+      <linearGradient id="gold-deep" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#6f5020"/>
+        <stop offset=".35" stop-color="#b08c47"/>
+        <stop offset=".55" stop-color="#d2b26c"/>
+        <stop offset=".75" stop-color="#8c6a30"/>
+        <stop offset="1" stop-color="#6f5020"/>
+      </linearGradient>
+      <path id="ring" d="M26,100 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/>
+      <symbol id="emblem" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="97" fill="none" style="stroke: var(--emblem-paint, url(#gold))" stroke-width="1.4"/>
+        <circle cx="100" cy="100" r="92" fill="none" style="stroke: var(--emblem-paint, url(#gold))" stroke-width=".6"/>
+        <circle cx="100" cy="100" r="64" fill="none" style="stroke: var(--emblem-paint, url(#gold))" stroke-width=".9"/>
+        <text font-family="Cormorant Garamond, serif" font-size="12.5" font-weight="500" style="fill: var(--emblem-paint, url(#gold))">
+          <textPath href="#ring" textLength="458" lengthAdjust="spacing">BON APPÉTIT · CHEZ NOUS · MMXXV · </textPath>
+        </text>
+        <text x="100" y="120" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-size="64" style="fill: var(--emblem-paint, url(#gold))">Ba</text>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main class="stage">
+    <article class="card">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+
+      <div class="inner">
+        <header class="head">
+          <svg class="emblem" role="img" aria-label="Bon Appétit 紋章"><use href="#emblem"/></svg>
+          <p class="eyebrow">Chez Nous · MMXXV</p>
+          <h1 class="en it gold-text on-paper">Menu Dégustation</h1>
+          <p class="theme">一年を、ひと皿ずつ。</p>
+          <p class="when">2025.12.30 TUE · 19:00</p>
+        </header>
+
+        <div class="ornament"><i></i></div>
+
+        <!-- コース：menu.md の「コース」と同じ並び -->
+        <ol class="courses">
+          <li><span class="fr">Apéritif</span><span class="ja">サントリーオールド ウイスキー</span></li>
+          <li><span class="fr">Amuse-bouche</span><span class="ja">長いものムース いくら添え</span></li>
+          <li><span class="fr">Hors-d'œuvre</span><span class="ja">アボカドとホタテ</span></li>
+          <li><span class="fr">Potage</span><span class="ja">コーンポタージュ</span></li>
+          <li><span class="fr">Poisson</span><span class="ja">プチポキ丼</span></li>
+          <li><span class="fr">Granité</span><span class="ja">ガツンとミカン</span></li>
+          <li><span class="fr">Viande</span><span class="ja">牛タン</span></li>
+          <li><span class="fr">Fromage</span><span class="ja">プロセスチーズ</span></li>
+          <li><span class="fr">Dessert</span><span class="ja">ブルーベリーヨーグルト</span></li>
+          <li><span class="fr">Café et Mignardise</span><span class="ja">コーヒーとカヌレ</span></li>
+        </ol>
+
+        <div class="ornament"><i></i></div>
+
+        <footer class="foot">
+          <dl class="accomp">
+            <div><dt>Pain</dt><dd>安いコッペパン</dd></div>
+            <div><dt>Vins</dt><dd>KALDIのロゼ ／ 白ワイン</dd></div>
+          </dl>
+          <div class="sign">
+            <span class="en it gold-text on-paper">Chez Nous</span>
+            <small>※ おかわりは、冷蔵庫の在庫がある限り承ります。</small>
+          </div>
+        </footer>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

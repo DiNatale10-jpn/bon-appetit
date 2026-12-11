@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 検索エンジンに載せない・キャッシュさせない -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="referrer" content="no-referrer">
+  <title>ボナペティ 2025 招待状・チケット</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <style>
+    body {
+      min-height: 100vh;
+      padding: 64px 16px 96px;
+      background:
+        radial-gradient(120% 70% at 50% 0%, #2b2019 0%, transparent 65%),
+        var(--noir);
+      color: var(--ivory);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: var(--noise);
+      pointer-events: none;
+    }
+
+    .page {
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto;
+      display: grid;
+      gap: 88px;
+    }
+
+    .section-head {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 36px;
+      text-align: center;
+      color: var(--mist);
+    }
+
+    .section-head .eyebrow {
+      color: var(--gold);
+    }
+
+    .section-head h2 {
+      font-weight: 400;
+      font-size: 15px;
+      letter-spacing: 0.4em;
+      text-indent: 0.4em;
+    }
+
+    /* ───────── 招待状 ───────── */
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: clamp(48px, 11vw, 72px) clamp(32px, 8vw, 60px);
+      background: var(--noise), linear-gradient(165deg, #f8f1e3 0%, #efe4cd 100%);
+      color: var(--ink);
+      text-align: center;
+      box-shadow:
+        0 40px 70px -28px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(255, 255, 255, 0.04);
+    }
+
+    /* 二重の金罫 */
+    .card::before,
+    .card::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+    }
+
+    .card::before {
+      inset: 12px;
+      border: 1px solid var(--gold);
+    }
+
+    .card::after {
+      inset: 17px;
+      border: 0.5px solid rgba(140, 106, 48, 0.45);
+    }
+
+    /* 四隅の菱形 */
+    .card .corner {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      background: var(--gold);
+      transform: rotate(45deg);
+    }
+    .corner.tl { top: 9px; left: 9px; }
+    .corner.tr { top: 9px; right: 9px; }
+    .corner.bl { bottom: 9px; left: 9px; }
+    .corner.br { bottom: 9px; right: 9px; }
+
+    .card .emblem {
+      --size: 96px;
+      --emblem-paint: url(#gold-deep);
+      margin-bottom: 28px;
+    }
+
+    .card .eyebrow {
+      color: var(--gold-deep);
+    }
+
+    .card h1 {
+      margin: 18px 0 10px;
+      font-weight: 500;
+      font-size: clamp(26px, 6.4vw, 32px);
+      letter-spacing: 0.5em;
+      text-indent: 0.5em;
+    }
+
+    .card .lead {
+      font-size: 19px;
+      color: var(--ink-soft);
+    }
+
+    .card .ornament {
+      margin-block: 30px;
+      color: var(--gold-deep);
+    }
+
+    .card .message {
+      font-size: 14.5px;
+      line-height: 2.35;
+      letter-spacing: 0.06em;
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns: auto auto;
+      justify-content: center;
+      gap: 14px 22px;
+      margin: 36px 0 40px;
+      text-align: left;
+    }
+
+    .details dt {
+      align-self: center;
+      font-family: var(--font-en);
+      font-weight: 500;
+      font-size: 10.5px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      line-height: 1.3;
+    }
+
+    .details dt small {
+      display: block;
+      font-family: var(--font-ja);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: none;
+      color: var(--ink-soft);
+    }
+
+    .details dd {
+      font-size: 14.5px;
+      letter-spacing: 0.05em;
+      line-height: 1.6;
+    }
+
+    .details dd small {
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    .signature {
+      display: grid;
+      gap: 2px;
+    }
+
+    .signature .en {
+      font-size: 26px;
+    }
+
+    .signature small {
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-indent: 0.3em;
+      color: var(--ink-soft);
+    }
+
+    /* ───────── チケット ───────── */
+    .tickets {
+      display: grid;
+      gap: 32px;
+    }
+
+    .ticket-wrap {
+      container-type: inline-size;
+      filter: drop-shadow(0 26px 30px rgba(0, 0, 0, 0.6));
+    }
+
+    .ticket {
+      --cut: 72%;  /* ミシン目の位置 */
+      --r: 12px;   /* 切り欠きの半径 */
+      display: grid;
+      grid-template-columns: var(--cut) 1fr;
+      aspect-ratio: 2.5 / 1;
+      background:
+        var(--noise),
+        radial-gradient(90% 140% at 0% 0%, rgba(201, 170, 107, 0.12), transparent 60%),
+        linear-gradient(135deg, #241c17 0%, #120f0d 55%, #1b1510 100%);
+      color: var(--ivory);
+      -webkit-mask:
+        radial-gradient(circle var(--r) at var(--cut) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+        radial-gradient(circle var(--r) at var(--cut) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+      mask:
+        radial-gradient(circle var(--r) at var(--cut) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+        radial-gradient(circle var(--r) at var(--cut) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+    }
+
+    .ticket__main,
+    .ticket__stub {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .ticket__main::before,
+    .ticket__stub::before {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(201, 170, 107, 0.5);
+      pointer-events: none;
+    }
+
+    .ticket__main {
+      padding: 0 6cqi;
+      gap: 0.9cqi;
+    }
+
+    .ticket__main::before {
+      inset: 12px 16px 12px 12px;
+    }
+
+    .ticket__stub {
+      align-items: center;
+      text-align: center;
+      gap: 1.2cqi;
+      border-left: 2px dotted rgba(201, 170, 107, 0.45);
+    }
+
+    .ticket__stub::before {
+      inset: 12px 12px 12px 16px;
+    }
+
+    .ticket .stub-text {
+      display: grid;
+      gap: 1.4cqi;
+    }
+
+    .ticket .eyebrow {
+      font-size: 1.45cqi;
+      color: var(--gold);
+      text-indent: 0;
+    }
+
+    .ticket .title {
+      font-weight: 500;
+      font-size: 7.6cqi;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      margin-left: -0.08em;
+    }
+
+    .ticket .sub {
+      font-size: 1.75cqi;
+      letter-spacing: 0.3em;
+      color: var(--mist);
+    }
+
+    .ticket .meta {
+      display: flex;
+      gap: 4.4cqi;
+      margin-top: 2.6cqi;
+      padding-top: 2.2cqi;
+      border-top: 1px solid rgba(201, 170, 107, 0.25);
+    }
+
+    .ticket .meta dt {
+      font-family: var(--font-en);
+      font-size: 1.3cqi;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      line-height: 1.6;
+    }
+
+    .ticket .meta dd {
+      font-family: var(--font-en);
+      font-size: 2.7cqi;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+    }
+
+    .ticket .meta dd small {
+      font-size: 0.6em;
+      letter-spacing: 0.15em;
+      color: var(--mist);
+    }
+
+    .ticket .emblem {
+      --size: 9cqi;
+    }
+
+    .ticket .seat {
+      font-family: var(--font-en);
+      font-size: 4.6cqi;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    .ticket .seat span {
+      display: block;
+      margin-bottom: 0.6cqi;
+      font-size: 1.3cqi;
+      letter-spacing: 0.3em;
+      text-indent: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .ticket .no {
+      font-family: var(--font-en);
+      font-size: 1.5cqi;
+      letter-spacing: 0.25em;
+      color: var(--mist);
+    }
+
+    /* スマホ幅：縦長チケットに組み替え */
+    @container (max-width: 520px) {
+      .ticket {
+        --stub: 150px;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto var(--stub);
+        aspect-ratio: auto;
+        -webkit-mask:
+          radial-gradient(circle var(--r) at 0 calc(100% - var(--stub)), #0000 98%, #000) left / 51% 100% no-repeat,
+          radial-gradient(circle var(--r) at 100% calc(100% - var(--stub)), #0000 98%, #000) right / 51% 100% no-repeat;
+        mask:
+          radial-gradient(circle var(--r) at 0 calc(100% - var(--stub)), #0000 98%, #000) left / 51% 100% no-repeat,
+          radial-gradient(circle var(--r) at 100% calc(100% - var(--stub)), #0000 98%, #000) right / 51% 100% no-repeat;
+      }
+
+      .ticket__main {
+        padding: 44px 10cqi 40px;
+        gap: 2cqi;
+      }
+
+      .ticket__main::before { inset: 12px 12px 16px; }
+
+      .ticket__stub {
+        flex-direction: row;
+        justify-content: center;
+        gap: 8cqi;
+        border-left: 0;
+        border-top: 2px dotted rgba(201, 170, 107, 0.45);
+      }
+
+      .ticket__stub::before { inset: 16px 12px 12px; }
+
+      .ticket .eyebrow { font-size: 2.9cqi; }
+      .ticket .title   { font-size: 13.5cqi; }
+      .ticket .sub     { font-size: 3.3cqi; letter-spacing: 0.22em; }
+      .ticket .meta    { gap: 6cqi; margin-top: 4cqi; padding-top: 4.5cqi; flex-wrap: wrap; }
+      .ticket .meta dt { font-size: 2.5cqi; }
+      .ticket .meta dd { font-size: 5cqi; }
+      .ticket .emblem  { --size: 15cqi; margin: 0; }
+      .ticket .seat    { font-size: 8.5cqi; }
+      .ticket .seat span { font-size: 2.5cqi; }
+      .ticket .no      { font-size: 2.8cqi; }
+      .ticket .stub-text { gap: 2.4cqi; text-align: left; }
+    }
+
+    /* 印刷 */
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      body { padding: 0; background: #fff; }
+      body::before, .section-head { display: none; }
+      .page { gap: 40px; }
+      .card { box-shadow: none; break-after: page; }
+      .ticket-wrap { filter: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 紋章・金色グラデーションの定義（ページ内の <use href="#emblem"> から参照） -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#8c6a30"/>
+        <stop offset=".25" stop-color="#e3c98b"/>
+        <stop offset=".45" stop-color="#f6e8bb"/>
+        <stop offset=".62" stop-color="#b8924f"/>
+        <stop offset=".8" stop-color="#e9d49a"/>
+        <stop offset="1" stop-color="#9a773a"/>
+      </linearGradient>
+      <linearGradient id="gold-deep" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#6f5020"/>
+        <stop offset=".35" stop-color="#b08c47"/>
+        <stop offset=".55" stop-color="#d2b26c"/>
+        <stop offset=".75" stop-color="#8c6a30"/>
+        <stop offset="1" stop-color="#6f5020"/>
+      </linearGradient>
+      <path id="ring" d="M26,100 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/>
+      <symbol id="emblem" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="97" fill="none" style="stroke: var(--emblem-paint, url(#gold))" stroke-width="1.4"/>
+        <circle cx="100" cy="100" r="92" fill="none" style="stroke: var(--emblem-paint, url(#gold))" stroke-width=".6"/>
+        <circle cx="100" cy="100" r="64" fill="none" style="stroke: var(--emblem-paint, url(#gold))" stroke-width=".9"/>
+        <text font-family="Cormorant Garamond, serif" font-size="12.5" font-weight="500" style="fill: var(--emblem-paint, url(#gold))">
+          <textPath href="#ring" textLength="458" lengthAdjust="spacing">BON APPÉTIT · CHEZ NOUS · MMXXV · </textPath>
+        </text>
+        <text x="100" y="120" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-size="64" style="fill: var(--emblem-paint, url(#gold))">Ba</text>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main class="page">
+
+    <!-- ═════ I. 招待状 ═════ -->
+    <section>
+      <header class="section-head">
+        <p class="eyebrow">I — L'Invitation</p>
+        <h2>招待状</h2>
+      </header>
+
+      <article class="card">
+        <span class="corner tl"></span><span class="corner tr"></span>
+        <span class="corner bl"></span><span class="corner br"></span>
+
+        <svg class="emblem" role="img" aria-label="Bon Appétit 紋章"><use href="#emblem"/></svg>
+
+        <p class="eyebrow">Invitation · MMXXV</p>
+        <h1>ご招待状</h1>
+        <p class="lead en it">Vous êtes cordialement invités</p>
+
+        <div class="ornament"><i></i></div>
+
+        <p class="message">
+          一年の終わりに、<br>
+          ささやかな晩餐をご用意いたしました。<br>
+          今年ふたりでよく食べたもの、<br>
+          忘れられない味を<br>
+          全十皿のコースに仕立てて<br>
+          お待ちしております。
+        </p>
+
+        <dl class="details">
+          <dt>Date<small>日時</small></dt>
+          <dd>2025年12月30日（火）<br>19:00 開宴</dd>
+
+          <dt>Lieu<small>会場</small></dt>
+          <dd>Chez Nous<br><small>我が家のダイニング</small></dd>
+
+          <dt>Tenue<small>装い</small></dt>
+          <dd>お好きな服で<small>（部屋着可）</small></dd>
+
+          <dt>R.S.V.P.<small>ご返信</small></dt>
+          <dd>冷蔵庫の前にて承ります</dd>
+        </dl>
+
+        <div class="signature">
+          <span class="en it gold-text on-paper">Chez Nous</span>
+          <small>ボナペティ実行委員会</small>
+        </div>
+      </article>
+    </section>
+
+    <!-- ═════ II. チケット ═════ -->
+    <section>
+      <header class="section-head">
+        <p class="eyebrow">II — Les Billets</p>
+        <h2>チケット</h2>
+      </header>
+
+      <div class="tickets">
+        <!-- 1枚目 -->
+        <div class="ticket-wrap">
+          <article class="ticket">
+            <div class="ticket__main">
+              <p class="eyebrow">Dîner de fin d'année</p>
+              <p class="title en it gold-text shimmer">Bon Appétit</p>
+              <p class="sub">年末の晩餐会 ・ 全十皿</p>
+              <dl class="meta">
+                <div><dt>Date</dt><dd>2025.12.30 <small>TUE</small></dd></div>
+                <div><dt>Ouverture</dt><dd>19:00</dd></div>
+                <div><dt>Lieu</dt><dd>Chez Nous</dd></div>
+              </dl>
+            </div>
+            <div class="ticket__stub">
+              <svg class="emblem" aria-hidden="true"><use href="#emblem"/></svg>
+              <div class="stub-text">
+                <p class="eyebrow">Admit One</p>
+                <p class="seat"><span>Siège</span>A</p>
+                <p class="no">N° 0001</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 2枚目 -->
+        <div class="ticket-wrap">
+          <article class="ticket">
+            <div class="ticket__main">
+              <p class="eyebrow">Dîner de fin d'année</p>
+              <p class="title en it gold-text shimmer">Bon Appétit</p>
+              <p class="sub">年末の晩餐会 ・ 全十皿</p>
+              <dl class="meta">
+                <div><dt>Date</dt><dd>2025.12.30 <small>TUE</small></dd></div>
+                <div><dt>Ouverture</dt><dd>19:00</dd></div>
+                <div><dt>Lieu</dt><dd>Chez Nous</dd></div>
+              </dl>
+            </div>
+            <div class="ticket__stub">
+              <svg class="emblem" aria-hidden="true"><use href="#emblem"/></svg>
+              <div class="stub-text">
+                <p class="eyebrow">Admit One</p>
+                <p class="seat"><span>Siège</span>B</p>
+                <p class="no">N° 0002</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
